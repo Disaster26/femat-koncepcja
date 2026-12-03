@@ -125,10 +125,23 @@
    });
    var akt=w.length+tw.length+p.length+(podw?1:0)+(nos?1:0);
    licz.textContent=n===karty.length?karty.length+' serii':'Pasuje '+n+' '+odm(n)+' z '+karty.length;
-   fn.textContent=akt?'('+akt+')':'';
+   fn.textContent=akt;fn.hidden=!akt;
+   pokazWybrane();
    $('#brak-kat').hidden=n>0;
    $('#pokaz-wyn').textContent=n?'Pokaż '+n+' '+odm(n):'Brak serii, zmień filtry';
   }
+  var wyb=$('#wybrane'),wl=$('#wyb-lista'),selN=$('select[name=nos]',fl);
+  function pokazWybrane(){
+   var ch=[];
+   $$('input[type=checkbox]',fl).forEach(function(i){var l=i.closest('label');l.classList.toggle('wyb',i.checked);if(i.checked)ch.push({t:l.textContent.trim(),u:function(){i.checked=false}})});
+   selN.classList.toggle('wyb',selN.value!=='0');
+   if(selN.value!=='0')ch.push({t:'nośność '+selN.options[selN.selectedIndex].text,u:function(){selN.value='0'}});
+   $$('fieldset',fl).forEach(function(f){var n=$$('input:checked',f).length+($('select',f)&&$('select',f).value!=='0'?1:0),lg=$('legend',f),s=$('.ln',lg);if(!s){s=d.createElement('span');s.className='ln';lg.appendChild(s)}s.textContent=n;s.hidden=!n});
+   wl.textContent='';
+   ch.forEach(function(c){var b=d.createElement('button');b.type='button';b.className='chip';b.setAttribute('aria-label','Usuń filtr: '+c.t);b.textContent=c.t+' ';var x=d.createElement('i');x.setAttribute('aria-hidden','true');x.textContent='×';b.appendChild(x);b.addEventListener('click',function(){c.u();filtr()});wl.appendChild(b)});
+   wyb.hidden=!ch.length;
+  }
+  $('#wyczysc2').addEventListener('click',function(){$('#wyczysc').click()});
   $('#pokaz-wyn').addEventListener('click',function(){fl.classList.remove('otw');fb.setAttribute('aria-expanded',false);fb.scrollIntoView({behavior:'smooth',block:'start'})});
   fl.addEventListener('change',filtr);
   $('#wyczysc').addEventListener('click',function(){$$('input',fl).forEach(function(i){i.checked=false});$('select',fl).value='0';filtr()});

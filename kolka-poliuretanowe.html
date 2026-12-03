@@ -10,7 +10,7 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/saira-rdzen.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styl.css">
-<link rel="stylesheet" href="katalog.css">
+<link rel="stylesheet" href="katalog.css?v=0312b">
 <style>
 .wylinka-badge{display:inline-flex;align-items:center;gap:.4em;color:inherit;text-decoration:none;font-size:.875em;line-height:1;opacity:.85}
 .wylinka-badge:hover,.wylinka-badge:focus-visible{opacity:1}
@@ -65,7 +65,7 @@
 
 <section class="sek sz kat-lista">
  <div class="wrap kat-uk">
-  <button type="button" class="btn btn-gr filtr-btn" id="filtr-btn" aria-expanded="false" aria-controls="filtry">Filtry <span id="filtr-n"></span></button>
+  <button type="button" class="btn btn-gr filtr-btn" id="filtr-btn" aria-expanded="false" aria-controls="filtry">Filtry <span id="filtr-n" class="filtr-n" hidden></span></button>
   <aside class="filtry" id="filtry" aria-label="Filtry serii">
    <fieldset><legend>Wersja</legend>
     <label><input type="checkbox" name="w" value="obrotowy">obrotowe</label>
@@ -94,6 +94,7 @@
   <div>
    <div class="kat-pasek"><p id="licz" aria-live="polite">12 serii</p>
     <label class="sort">Sortuj <select id="sort"><option value="">jak w katalogu</option><option value="min">nośność rosnąco</option><option value="max">nośność malejąco</option></select></label></div>
+   <div class="wybrane" id="wybrane" hidden><span class="wybrane-t">Wybrane filtry:</span><span class="wyb-lista" id="wyb-lista"></span><button type="button" class="wyczysc" id="wyczysc2">Wyczyść filtry</button></div>
    <div class="serie" id="serie">
    <article class="kser" data-wersje="kolo obrotowy hamulec staly" data-piasta="aluminiowa" data-tw="92" data-max="1000" data-min="150" data-podw="0">
     <a href="kolko-poliuretanowe-lcwpa-150-1000-kg" class="kser-a">
@@ -273,6 +274,6 @@
  <a href="tel:+48607908200"><svg aria-hidden="true"><use href="#i-tel"/></svg>Zadzwoń</a>
  <a href="kontakt"><svg aria-hidden="true"><use href="#i-mail"/></svg>Zapytaj o cenę</a>
 </nav>
-<script src="katalog.js" defer></script>
+<script src="katalog.js?v=0312b" defer></script>
 </body>
 </html>
