@@ -251,3 +251,65 @@ form.blysk{animation:blysk 1.1s ease-out}
 .glowa p a{color:var(--gr);font-weight:700}
 .zgoda span a{color:inherit;font-weight:700}
 .sek-kat+.kontakt-s{padding-top:0}
+/* poradnik doboru kol (03.12) */
+.poradnik h3{font-size:clamp(19px,1.6vw,22px);margin:26px 0 10px}
+.poradnik h2{scroll-margin-top:calc(var(--hh) + 16px)}
+.poradnik a{color:var(--am2);text-decoration:underline;text-underline-offset:3px}
+.poradnik .btn{text-decoration:none}
+.poradnik .btn-am{color:var(--gr)}
+.spis{background:var(--sz);border-radius:14px;padding:20px 24px;margin:26px 0 8px}
+.spis p{margin:0 0 8px}
+.spis ol{margin:0;padding-left:22px}
+.spis li{margin-bottom:4px}
+.wzor{background:var(--gr);color:#fff;border-radius:16px;padding:24px 26px;margin:22px 0;border-left:6px solid var(--am)}
+.wzor-t{margin:0 0 10px;font:700 14px/1.2 "Saira",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#FFB27A}
+.wzor-r{margin:0;font:700 clamp(18px,1.9vw,23px)/1.35 "Saira",Arial,sans-serif;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.ulamek{display:inline-flex;flex-direction:column;text-align:center;font-weight:600}
+.ulamek span:first-child{border-bottom:2px solid #fff;padding:0 6px 6px}
+.ulamek span:last-child{padding:6px 6px 0}
+.przyklad{border:2px solid var(--lin);border-radius:16px;padding:20px 24px;margin:22px 0}
+.przyklad h3{margin-top:0}
+.przyklad-r{font:700 clamp(22px,2.4vw,30px)/1.2 "Saira",Arial,sans-serif;color:var(--gr);margin:6px 0 12px}
+.kalk{background:#FFF4EC;border:2px solid var(--am);border-radius:16px;padding:22px 24px;margin:24px 0 30px;scroll-margin-top:calc(var(--hh) + 16px)}
+.kalk h3{margin-top:0}
+.kalk-pola{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}
+.kalk label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.kalk input,.kalk select{width:100%;min-height:50px;border:1.5px solid #B9C2CA;border-radius:10px;padding:0 12px;font:inherit;font-size:17px;background:#fff;color:var(--tekst)}
+.kalk-wynik{background:#fff;border-radius:12px;padding:14px 18px}
+.kalk-wynik p{margin:0}
+.kalk-liczba{color:var(--am2);font-size:1.15em}
+.por-tab{margin:16px 0 18px;border:1px solid var(--lin);border-radius:14px;overflow:hidden}
+.por-tab table{width:100%;border-collapse:collapse;font-size:16px}
+.por-tab th,.por-tab td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--lin);vertical-align:top}
+.por-tab thead th{background:var(--gr);color:#fff;font:700 14px/1.3 "Saira",Arial,sans-serif;letter-spacing:.03em}
+.por-tab tbody tr:nth-child(even){background:var(--sz)}
+.por-tab tbody tr:last-child th,.por-tab tbody tr:last-child td{border-bottom:0}
+.por-tab tbody th{font-weight:700}
+.uwaga{background:var(--sz);border-left:5px solid var(--am);border-radius:0 12px 12px 0;padding:14px 18px}
+.mat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
+.mat.trzy{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mat>div{border:1px solid var(--lin);border-radius:14px;padding:18px 20px}
+.mat h3{margin-top:0}
+.mat ul{margin-bottom:10px}
+.lista-info{padding-left:24px}
+.lista-info li{margin-bottom:6px}
+.por-cta{margin:22px 0;display:flex;flex-wrap:wrap;gap:12px}
+.haslo{font:700 18px/1.4 "Saira",Arial,sans-serif;color:var(--gr)}
+.kat-gl .btn{margin-top:6px}
+.por-baner{padding-top:0}
+.por-b{display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--gr);color:#fff;border-radius:16px;padding:22px 26px;text-decoration:none;border-left:6px solid var(--am)}
+.por-b-t{display:flex;flex-direction:column;gap:4px}
+.por-b-t b{font:700 clamp(19px,1.8vw,24px)/1.2 "Saira",Arial,sans-serif}
+.por-b-t span{color:#C9D1D5}
+.por-b .wiecej{color:#FFB27A;white-space:nowrap;font-weight:700}
+@media (max-width:759px){
+ .kalk-pola,.mat,.mat.trzy{grid-template-columns:1fr}
+ .wzor,.przyklad,.kalk{padding:18px}
+ .por-tab thead{display:none}
+ .por-tab table,.por-tab tbody,.por-tab tr,.por-tab th,.por-tab td{display:block;width:100%}
+ .por-tab tr{padding:12px 16px;border-bottom:1px solid var(--lin)}
+ .por-tab tbody th,.por-tab td{padding:3px 0;border:0}
+ .por-tab td::before{content:attr(data-l) ": ";font-weight:700;color:var(--mut)}
+ .por-tab tbody th{font-size:17px;margin-bottom:2px}
+ .por-b{flex-direction:column;align-items:flex-start}
+}
