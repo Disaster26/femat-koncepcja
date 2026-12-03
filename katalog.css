@@ -317,7 +317,7 @@ form.blysk{animation:blysk 1.1s ease-out}
 /* filtry: widoczny wybor */
 .filtry fieldset label{border-radius:8px;padding:5px 8px;margin:0 -8px;transition:background .15s}
 .filtry fieldset label.wyb{background:#FFF1E6;color:var(--gr);font-weight:800;box-shadow:inset 3px 0 0 var(--am)}
-.filtry fieldset label.wyb::after{content:"¹3";margin-left:auto;color:var(--am2);font-weight:800}
+.filtry fieldset label.wyb::after{content:"âœ“";margin-left:auto;color:var(--am2);font-weight:800}
 .filtry input[type=checkbox]{accent-color:var(--am2)}
 .filtry select.wyb{border-color:var(--am);background-color:#FFF1E6;font-weight:800;color:var(--gr)}
 .filtry legend .ln{display:inline-block;margin-left:6px;min-width:22px;padding:2px 7px;border-radius:999px;background:var(--am);color:#fff;font:800 12.5px/1.2 "Manrope",Arial,sans-serif;text-align:center;vertical-align:2px}
