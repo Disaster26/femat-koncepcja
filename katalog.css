@@ -333,3 +333,4 @@ form.blysk{animation:blysk 1.1s ease-out}
 .filtr-n[hidden]{display:none}
 @media (max-width:759px){.wybrane .wyczysc{margin-left:0}}
 .filtry legend .ln[hidden]{display:none}
+.filtry fieldset:has(select) legend .ln{display:none}
