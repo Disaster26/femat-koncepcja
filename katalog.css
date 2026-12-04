@@ -334,3 +334,60 @@ form.blysk{animation:blysk 1.1s ease-out}
 @media (max-width:759px){.wybrane .wyczysc{margin-left:0}}
 .filtry legend .ln[hidden]{display:none}
 .filtry fieldset:has(select) legend .ln{display:none}
+
+/* poradnik: wyglad karty katalogowej (04.12) */
+.spis{background:none;border-radius:0;border-top:3px solid var(--gr);border-bottom:1px solid var(--lin);padding:16px 0 14px;margin:30px 0 10px}
+.spis>p{margin:0 0 10px;font:700 15px/1.2 "Saira",Arial,sans-serif;color:var(--mut)}
+.spis>p b{font-weight:700}
+.spis ol{list-style:none;padding:0;margin:0;counter-reset:sp;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+.spis li{counter-increment:sp;display:flex;gap:12px;align-items:baseline;padding:7px 0;border-top:1px solid var(--lin);margin:0}
+.spis li::before{content:counter(sp,decimal-leading-zero);font:800 15px/1 "Saira",Arial,sans-serif;color:var(--am2);min-width:22px}
+.spis li:nth-child(-n+2){border-top:0}
+.poradnik .spis a{color:var(--gr);text-decoration:none;font-weight:600}
+.poradnik .spis a:hover{color:var(--am2);text-decoration:underline}
+.wzor{border-radius:4px;border-left:0;padding:22px 26px;box-shadow:inset 0 3px 0 var(--am)}
+.wzor-t{text-transform:none;letter-spacing:0;font-size:15px;color:var(--am)}
+.przyklad{border:0;border-top:3px solid var(--gr);border-radius:0;padding:16px 0 0;margin:26px 0}
+.przyklad ul.dane{list-style:none;padding:0;margin:6px 0 16px;max-width:560px}
+.przyklad ul.dane li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:9px 0;border-bottom:1px solid var(--lin);margin:0}
+.przyklad ul.dane li span{color:var(--mut)}
+.przyklad ul.dane li b{font:700 17px/1.3 "Saira",Arial,sans-serif;color:var(--gr);white-space:nowrap}
+.przyklad-r{color:var(--am2);font-size:clamp(28px,3vw,38px);margin:4px 0 10px}
+.kalk{background:#fff;border:1px solid var(--lin);border-radius:4px;padding:0;margin:28px 0 32px;overflow:hidden}
+.kalk-g{background:var(--gr);color:#fff;padding:16px 22px;box-shadow:inset 0 -3px 0 var(--am)}
+.kalk-g h3{color:#fff;margin:0 0 4px;font-size:clamp(19px,1.6vw,22px)}
+.kalk-g p{margin:0;color:#C9D1D5;font-size:15px}
+.kalk-pola{gap:0;margin:0;border-bottom:1px solid var(--lin)}
+.kalk-pola>div{padding:16px 22px 18px}
+.kalk-pola>div+div{border-left:1px solid var(--lin)}
+.kalk label{font-size:14px;font-weight:700;color:var(--mut);margin-bottom:8px}
+.kalk input,.kalk select{min-height:54px;border:2px solid #9AA5AF;border-radius:4px;font:700 21px/1 "Saira",Arial,sans-serif;color:var(--gr);padding:0 14px}
+.kalk input:focus,.kalk select:focus{outline:0;border-color:var(--am)}
+.kalk-wynik{background:none;border-radius:0;padding:18px 22px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:10px 30px;align-items:center}
+.kalk-w{display:flex;flex-direction:column;gap:2px;border-left:4px solid var(--am);padding-left:16px}
+.kalk-w span{font-size:14px;font-weight:700;color:var(--mut)}
+.kalk-w b{font:800 clamp(34px,3.6vw,48px)/1.05 "Saira",Arial,sans-serif;color:var(--am2);letter-spacing:-.01em}
+.kalk-w b.maly{font-size:24px;color:var(--gr)}
+.kalk-wynik p{margin:0;font-size:15.5px;color:var(--tekst)}
+.kalk-liczba{color:var(--gr);font-size:1em}
+.kalk-uwaga{margin:0;padding:12px 22px 14px;background:var(--sz);border-top:1px solid var(--lin);font-size:15px;line-height:1.5}
+.kalk-uwaga a{white-space:nowrap}
+.por-tab{border-radius:4px}
+.uwaga{border-radius:0;border-left-width:4px}
+.mat{gap:26px 30px;margin:22px 0}
+.mat>div{border:0;border-top:3px solid var(--gr);border-radius:0;padding:14px 0 0}
+.mat h3{font-size:20px}
+.poradnik .mat h3 a{color:var(--gr);text-decoration-color:var(--am);text-decoration-thickness:2px}
+.por-b{border-radius:4px}
+@media (max-width:759px){
+ .spis ol{grid-template-columns:1fr}
+ .spis li:nth-child(2){border-top:1px solid var(--lin)}
+ .kalk{padding:0}
+ .kalk-pola>div{padding:14px 16px}
+ .kalk-pola>div+div{border-left:0;border-top:1px solid var(--lin)}
+ .kalk-g{padding:14px 16px}
+ .kalk-wynik{grid-template-columns:1fr;padding:16px}
+ .kalk-uwaga{padding:12px 16px}
+ .wzor{padding:18px}
+ .przyklad{padding:14px 0 0}
+}

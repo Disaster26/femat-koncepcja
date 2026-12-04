@@ -10,7 +10,7 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/saira-rdzen.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styl.css">
-<link rel="stylesheet" href="katalog.css">
+<link rel="stylesheet" href="katalog.css?v=0412g">
 <style>
 .wylinka-badge{display:inline-flex;align-items:center;gap:.4em;color:inherit;text-decoration:none;font-size:.875em;line-height:1;opacity:.85}
 .wylinka-badge:hover,.wylinka-badge:focus-visible{opacity:1}
@@ -86,32 +86,31 @@
 <p>W praktyce przemysłowej podłoże nie zawsze jest idealnie równe. Nawet niewielkie nierówności mogą powodować, że jedno z kół chwilowo traci kontakt z podłożem. W takiej sytuacji pozostałe koła przejmują większą część obciążenia.</p>
 <p>Dlatego w typowym urządzeniu czterokołowym często przyjmuje się do obliczeń tylko trzy koła przenoszące ciężar.</p>
 <div class="przyklad"><h3>Przykład - urządzenie wyposażone w 4 koła</h3>
-<ul><li>Masa własna urządzenia: 100 kg.</li><li>Maksymalny przewożony ładunek: 600 kg.</li><li>Łączna masa: 700 kg.</li><li>Liczba zamontowanych kół: 4.</li><li>Liczba kół przyjęta do obliczeń: 3.</li></ul>
+<ul class="dane"><li><span>Masa własna urządzenia</span><b>100 kg</b></li><li><span>Maksymalny przewożony ładunek</span><b>600 kg</b></li><li><span>Łączna masa</span><b>700 kg</b></li><li><span>Liczba zamontowanych kół</span><b>4</b></li><li><span>Liczba kół przyjęta do obliczeń</span><b>3</b></li></ul>
 <p class="przyklad-r">700 kg / 3 = 233,3 kg</p>
 <p>Oznacza to, że każde koło powinno mieć deklarowaną nośność co najmniej 234 kg w warunkach odpowiadających zastosowaniu.</p>
 <p>W praktyce należy wybrać odpowiedni model z zapasem nośności, uwzględniając rzeczywiste warunki pracy i parametry producenta.</p></div>
 <div class="kalk" id="kalkulator">
- <h3>Kalkulator nośności jednego koła (nośność orientacyjna)</h3>
- <p>Wpisz masy i liczbę kół, a policzymy według wzoru powyżej.</p>
+ <div class="kalk-g"><h3>Kalkulator nośności jednego koła (nośność orientacyjna)</h3><p>Wpisz masy i liczbę kół, a policzymy według wzoru powyżej.</p></div>
  <div class="kalk-pola">
   <div><label for="k-masa">Masa własna urządzenia, kg</label><input id="k-masa" type="number" min="0" step="1" inputmode="numeric" value="100"></div>
   <div><label for="k-ladunek">Maksymalna masa ładunku, kg</label><input id="k-ladunek" type="number" min="0" step="1" inputmode="numeric" value="600"></div>
   <div><label for="k-kola">Liczba zamontowanych kół</label><select id="k-kola"><option value="2">2 koła</option><option value="3">3 koła</option><option value="4" selected>4 koła</option><option value="5">5 kół</option><option value="6">6 kół</option><option value="8">8 kół</option></select></div>
  </div>
- <div class="kalk-wynik" aria-live="polite"><p id="k-wynik"></p></div>
- <p class="kalk-uwaga" style="margin:12px 0 0;font-size:15px;line-height:1.5">Wynik jest orientacyjny. <b>W celu doprecyzowania nośności zapraszamy do kontaktu:</b> <a href="tel:+48607908200" style="white-space:nowrap">607 908 200</a>, <a href="tel:+48607908110" style="white-space:nowrap">607 908 110</a> lub <a href="#zapytanie">formularz poniżej</a>.</p>
+ <div class="kalk-wynik" aria-live="polite"><div class="kalk-w"><span>Wymagana nośność jednego koła</span><b id="k-n"></b></div><p id="k-wynik"></p></div>
+ <p class="kalk-uwaga">Wynik jest orientacyjny. <b>W celu doprecyzowania nośności zapraszamy do kontaktu:</b> <a href="tel:+48607908200">607 908 200</a>, <a href="tel:+48607908110">607 908 110</a> lub <a href="#zapytanie">formularz poniżej</a>.</p>
 </div>
 <script>
 (function(){
- var m=document.getElementById('k-masa'),l=document.getElementById('k-ladunek'),k=document.getElementById('k-kola'),w=document.getElementById('k-wynik');
+ var m=document.getElementById('k-masa'),l=document.getElementById('k-ladunek'),k=document.getElementById('k-kola'),w=document.getElementById('k-wynik'),nn=document.getElementById('k-n');
  var EF={2:2,3:3,4:3};
  function f(x){return x.toLocaleString('pl-PL',{maximumFractionDigits:1})}
  function licz(){
   var a=Math.max(0,parseFloat(m.value)||0),b=Math.max(0,parseFloat(l.value)||0),n=+k.value,s=a+b;
-  if(!s){w.innerHTML='Wpisz masę urządzenia i ładunku.';return}
-  if(!EF[n]){w.innerHTML='Łączna masa: <b>'+f(s)+' kg</b>. Przy '+n+' kołach liczba kół przenoszących obciążenie zależy od konstrukcji, potrzebna jest indywidualna analiza. <a href="#zapytanie">Zapytaj nas o dobór</a>.';return}
+  if(!s){nn.textContent='-';nn.className='';w.innerHTML='Wpisz masę urządzenia i ładunku.';return}
+  if(!EF[n]){nn.textContent='indywidualna analiza';nn.className='maly';w.innerHTML='Łączna masa: <b>'+f(s)+' kg</b>. Przy '+n+' kołach liczba kół przenoszących obciążenie zależy od konstrukcji, potrzebna jest indywidualna analiza. <a href="#zapytanie">Zapytaj nas o dobór</a>.';return}
   var e=EF[n],r=Math.round(s/e*10)/10,min=Math.ceil(Math.round(s/e*1000)/1000);
-  w.innerHTML='Łączna masa: <b>'+f(s)+' kg</b>, do obliczeń '+e+' '+(e<5?'koła':'kół')+'.<br>'+f(s)+' kg / '+e+' = '+f(r)+' kg. Każde koło powinno mieć nośność <b class="kalk-liczba">co najmniej '+f(min)+' kg</b>, najlepiej z zapasem.';
+  nn.textContent='min. '+f(min)+' kg';nn.className='';w.innerHTML='Łączna masa: <b>'+f(s)+' kg</b>, do obliczeń '+e+' '+(e<5?'koła':'kół')+'.<br>'+f(s)+' kg / '+e+' = '+f(r)+' kg. Każde koło powinno mieć nośność <b class="kalk-liczba">co najmniej '+f(min)+' kg</b>, najlepiej z zapasem.';
  }
  [m,l,k].forEach(function(x){x.addEventListener('input',licz);x.addEventListener('change',licz)});licz();
 })();
