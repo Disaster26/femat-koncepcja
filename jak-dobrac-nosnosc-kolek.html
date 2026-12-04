@@ -91,7 +91,7 @@
 <p>Oznacza to, że każde koło powinno mieć deklarowaną nośność co najmniej 234 kg w warunkach odpowiadających zastosowaniu.</p>
 <p>W praktyce należy wybrać odpowiedni model z zapasem nośności, uwzględniając rzeczywiste warunki pracy i parametry producenta.</p></div>
 <div class="kalk" id="kalkulator">
- <h3>Kalkulator nośności jednego koła</h3>
+ <h3>Kalkulator nośności jednego koła (nośność orientacyjna)</h3>
  <p>Wpisz masy i liczbę kół, a policzymy według wzoru powyżej.</p>
  <div class="kalk-pola">
   <div><label for="k-masa">Masa własna urządzenia, kg</label><input id="k-masa" type="number" min="0" step="1" inputmode="numeric" value="100"></div>
@@ -99,6 +99,7 @@
   <div><label for="k-kola">Liczba zamontowanych kół</label><select id="k-kola"><option value="2">2 koła</option><option value="3">3 koła</option><option value="4" selected>4 koła</option><option value="5">5 kół</option><option value="6">6 kół</option><option value="8">8 kół</option></select></div>
  </div>
  <div class="kalk-wynik" aria-live="polite"><p id="k-wynik"></p></div>
+ <p class="kalk-uwaga" style="margin:12px 0 0;font-size:15px;line-height:1.5">Wynik jest orientacyjny. <b>W celu doprecyzowania nośności zapraszamy do kontaktu:</b> <a href="tel:+48607908200" style="white-space:nowrap">607 908 200</a>, <a href="tel:+48607908110" style="white-space:nowrap">607 908 110</a> lub <a href="#zapytanie">formularz poniżej</a>.</p>
 </div>
 <script>
 (function(){
