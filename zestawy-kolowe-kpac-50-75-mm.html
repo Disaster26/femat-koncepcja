@@ -71,7 +71,7 @@
 
 <section class="sek sz" id="wymiary">
  <div class="wrap">
-  <div class="glowa"><h2>Wymiary i nośność</h2><p>Wybierz wersję. Przy wybranym zestawie wystarczy kliknąć „Zapytaj”, symbol trafi od razu do formularza. Wersja stała (TPAC50, TPAC75) jest do wyboru w formularzu.</p></div>
+  <div class="glowa"><h2>Wymiary i nośność</h2><p>Wybierz wersję. Przy wybranym zestawie wystarczy kliknąć „Zapytaj”, symbol trafi od razu do formularza.</p></div>
   <div class="tabwrap">
    <aside class="legenda">
     <div class="rys-z" hidden><svg class="rys" viewBox="0 0 470 314" role="img" aria-labelledby="rz-t">
@@ -125,10 +125,10 @@
  <line x1="444" y1="136" x2="444" y2="164" class="wym" marker-start="url(#mk)" marker-end="url(#mk)"/><text x="452" y="155">d</text>
 </g>
 </svg><ul><li><b>D</b>średnica koła</li><li><b>B</b>szerokość bieżni</li><li><b>d</b>średnica otworu osi</li><li><b>L</b>długość piasty</li><li><b>kg</b>nośność jednego koła</li></ul></div>
-    <p class="mm">Wymiary w milimetrach, nośność w kilogramach na jedno kółko, masa w kilogramach. Wersja stała TPAC50 i TPAC75: wymiary na zapytanie.</p>
+    <p class="mm">Wymiary w milimetrach, nośność w kilogramach na jedno kółko, masa w kilogramach. W zestawie stałym TPAC wymiary i nośność jak w obrotowym KPAC.</p>
    </aside>
    <div class="tabele">
-    <div class="zakl" role="tablist" aria-label="Wersje"><button type="button" role="tab" id="z-t0" aria-controls="t-t0" aria-selected="true">Zestaw obrotowy KPAC <span>2</span></button><button type="button" role="tab" id="z-t1" aria-controls="t-t1" aria-selected="false" tabindex="-1">Zestaw obrotowy z hamulcem KPACH <span>2</span></button></div>
+    <div class="zakl" role="tablist" aria-label="Wersje"><button type="button" role="tab" id="z-t0" aria-controls="t-t0" aria-selected="true">Zestaw obrotowy KPAC <span>2</span></button><button type="button" role="tab" id="z-t1" aria-controls="t-t1" aria-selected="false" tabindex="-1">Zestaw obrotowy z hamulcem KPACH <span>2</span></button><button type="button" role="tab" id="z-t2" aria-controls="t-t2" aria-selected="false" tabindex="-1">Zestaw stały TPAC <span>2</span></button></div>
     <div class="filtr">
      <label for="f-sr">Średnica</label>
      <select id="f-sr"><option value="">wszystkie</option><option value="50">50 mm</option><option value="75">75 mm</option></select>
@@ -156,7 +156,16 @@
     </table>
    </div>
   </div>
-  <p class="brak" id="brak" hidden>Brak pozycji o tych parametrach w tej wersji. Zmień filtr albo <a href="#zapytanie">zapytaj o dobór</a>, często mamy więcej, niż jest w tabeli.</p>
+<div class="panel" id="t-t2" role="tabpanel" aria-labelledby="z-t2" data-rys="zestaw" hidden>
+   <div class="przew" tabindex="0" role="region" aria-label="Zestaw stały TPAC, tabela wymiarów">
+    <table class="tw">
+     <caption class="sr">Zestaw stały TPAC</caption>
+     <thead><tr><th scope="col" class="sym"><button type="button" data-sort="0">Symbol</button></th><th scope="col"><button type="button" data-sort="1" title="Sortuj: średnica koła"><b>D</b><span>średnica koła mm</span></button></th><th scope="col"><button type="button" data-sort="2" title="Sortuj: szerokość bieżni"><b>B</b><span>szerokość bieżni mm</span></button></th><th scope="col"><button type="button" data-sort="3" title="Sortuj: wysokość"><b>H</b><span>wysokość mm</span></button></th><th scope="col"><button type="button" data-sort="4" title="Sortuj: oś obrotu"><b>R</b><span>oś obrotu mm</span></button></th><th scope="col"><button type="button" data-sort="5" title="Sortuj: płytka"><b>P</b><span>płytka mm</span></button></th><th scope="col"><button type="button" data-sort="6" title="Sortuj: rozstaw otworów"><b>O</b><span>rozstaw otworów mm</span></button></th><th scope="col"><button type="button" data-sort="7" title="Sortuj: otwory"><b>ø</b><span>otwory mm</span></button></th><th scope="col"><button type="button" data-sort="8" title="Sortuj: nośność"><b>kg</b><span>nośność</span></button></th><th scope="col"><button type="button" data-sort="9" title="Sortuj: masa"><b>m</b><span>masa kg</span></button></th><th scope="col" class="loz">Łożysko</th><th scope="col" class="zap"><span class="sr">Zapytanie</span></th></tr></thead>
+     <tbody><tr data-i="0"><th scope="row" class="sym">TPAC50</th><td data-l="Średnica koła D, mm">50</td><td data-l="Szerokość bieżni B, mm">38</td><td data-l="Wysokość H, mm">79</td><td data-l="Oś obrotu R, mm">-</td><td data-l="Płytka P, mm">84×84</td><td data-l="Rozstaw otworów O, mm">64×64</td><td data-l="Otwory ø, mm">8,5</td><td class="nos" data-l="Nośność, kg">300</td><td data-l="Masa, kg">0,74</td><td data-l="Łożysko">kulkowe</td><td class="zap"><button type="button" class="pyt" data-sym="TPAC50" aria-label="Zapytaj o cenę TPAC50">Zapytaj</button></td></tr><tr data-i="1"><th scope="row" class="sym">TPAC75</th><td data-l="Średnica koła D, mm">75</td><td data-l="Szerokość bieżni B, mm">50</td><td data-l="Wysokość H, mm">105</td><td data-l="Oś obrotu R, mm">-</td><td data-l="Płytka P, mm">105×85</td><td data-l="Rozstaw otworów O, mm">80×60</td><td data-l="Otwory ø, mm">8</td><td class="nos" data-l="Nośność, kg">600</td><td data-l="Masa, kg">1,2</td><td data-l="Łożysko">kulkowe</td><td class="zap"><button type="button" class="pyt" data-sym="TPAC75" aria-label="Zapytaj o cenę TPAC75">Zapytaj</button></td></tr></tbody>
+    </table>
+   </div>
+  </div>
+    <p class="brak" id="brak" hidden>Brak pozycji o tych parametrach w tej wersji. Zmień filtr albo <a href="#zapytanie">zapytaj o dobór</a>, często mamy więcej, niż jest w tabeli.</p>
     <p class="przes" aria-hidden="true">Przesuń tabelę w bok, żeby zobaczyć wszystkie wymiary</p>
    </div>
   </div>
